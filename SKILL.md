@@ -14,7 +14,7 @@ description: 把论文、审稿意见、代码或其他难懂的材料，做成�
 3. **列清单给读者看。** 难点有哪些、大概顺序、哪几个最难。相近又简单的可以合成一页。
 4. **核实。** 每个要引用的数字，尽量用原始数据或代码重算。引文回到原文逐字核对，记下行号。
 5. **做一页。** 复制 `assets/page-template.html`，按 `references/outline.md` 选结构，按 `references/writing.md` 写。
-6. **检查。** 运行 `python scripts/check_page.py 页面.html`，再截图亲眼看一遍。
+6. **装字体，再检查。** 运行 `python scripts/embed_fonts.py 页面.html`，把标题、数字和代码的字体装进页面；改过文字就再运行一次。然后运行 `python scripts/check_page.py 页面.html`，再截图亲眼看一遍。
 7. **发给读者，然后停下。** 他没看完就不做下一页。做得太快会让他被推着走，来不及判断。
 8. **回答提问，并改页面。** 见下面“读者提问时”。
 9. **记下决定。** 全部看完后汇总。到这时才写正式文档，而且只写他认可的内容。
@@ -54,4 +54,5 @@ description: 把论文、审稿意见、代码或其他难懂的材料，做成�
 - `examples/code.html`：代码讲解的成品示例，逐行代入数字的组件可以照着改；`examples/paper.html`：论文讲解的成品示例
 - `references/outline.md`：论文、审稿、代码三种页面结构
 - `references/writing.md`：写法规则，附改写前后的例子
+- `scripts/embed_fonts.py`：把 `assets/fonts/` 里的字体装进页面，只装用到的字
 - `scripts/check_page.py`：查漏图、剩余占位符、手机溢出和脚本报错

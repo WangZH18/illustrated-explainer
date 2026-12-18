@@ -115,12 +115,12 @@ git clone https://github.com/WangZH18/illustrated-explainer.git "$HOME/.agents/s
 
 只给一个项目用、更新、卸载，和 [Codex](#codex) 一样。
 
-### 可选：让页面检查更完整
+### 可选：更好看，检查更完整
 
-页面检查只需 Python 3。装上 Playwright 后，还会检查脚本报错和手机显示：
+不装也能用。**fonttools** 把宋体标题和代码字体装进页面，没有它就用系统字体；**Playwright** 多查脚本报错和手机显示：
 
 ```bash
-python -m pip install playwright
+python -m pip install fonttools playwright
 python -m playwright install chromium
 ```
 
@@ -163,4 +163,4 @@ python -m playwright install chromium
 
 ## 许可证
 
-[MIT](LICENSE)。软件图标取自 [Lobe Icons](https://github.com/lobehub/lobe-icons)（MIT），商标归各自公司所有。
+[MIT](LICENSE)。字体取自 [Noto Serif CJK](https://github.com/notofonts/noto-cjk)、[Inter](https://github.com/rsms/inter) 和 [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono)（[OFL 1.1](assets/fonts/OFL.txt)）。软件图标取自 [Lobe Icons](https://github.com/lobehub/lobe-icons)（MIT），商标归各自公司所有。

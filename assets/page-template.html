@@ -2,21 +2,35 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{页面标题}}</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#14171c);--ink:light-dark(#15181d,#eef0f3);--sub:light-dark(#4d5561,#aeb6c2);--pan:light-dark(#f1f2f4,#1e232b);--a:light-dark(#0b57c9,#2f78e6);--b:light-dark(#c74a00,#d35f14);--line:light-dark(#8b929c,#707985);--ok:light-dark(#0d7a43,#4fc98a);--no:light-dark(#c5161d,#ff6b6b)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16181c);--ink:light-dark(#1d2025,#e6e8eb);--sub:light-dark(#656b75,#a2a8b2);--pan:light-dark(#f6f7f8,#1e2126);--line:light-dark(#dfe2e6,#343941);--mid:light-dark(#b4bac3,#5d646f);--a:light-dark(#1d5aa6,#7db0ee);--tint:light-dark(#e8eff8,#22324a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
-main{max-width:820px;margin:auto;padding:32px 20px 80px}h1{font-size:clamp(30px,5.4vw,46px);line-height:1.2;font-weight:900;margin:0 0 14px}h2{font-size:clamp(23px,3.6vw,30px);line-height:1.35;font-weight:900;margin:72px 0 12px}h3{font-size:19px;margin:32px 0 8px}p{margin:0 0 16px}
-figure{margin:22px 0 30px;background:var(--pan);border-radius:10px;padding:14px 14px 4px}figcaption{padding:10px 4px 12px}figcaption>b:first-child,label b{display:block;font-size:18px}
-.scroll{overflow-x:auto}svg{display:block;width:100%;min-width:520px;height:auto}svg text{font-family:inherit;font-size:17px;fill:var(--sub)}svg .name{fill:#fff;font-weight:700}.box-a{fill:var(--a)}.box-b{fill:var(--b)}.link{stroke:var(--line);stroke-width:4;fill:none}
-table{width:100%;border-collapse:collapse;margin:14px 0 24px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:15px;color:var(--sub)}.y{color:var(--ok);font-weight:700}.n{color:var(--no);font-weight:700}
-blockquote{margin:16px 0;padding:14px 16px;background:var(--pan);border-radius:8px}blockquote p{margin:0 0 6px}
-.say{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:14px 0;margin:24px 0;font-weight:700}
-input[type=range]{width:100%;min-height:44px;accent-color:var(--a)}button{font-family:inherit;font-size:16px;font-weight:700;min-height:44px;padding:0 14px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}:focus-visible{outline:3px solid var(--a);outline-offset:2px}
-.big{font-size:clamp(20px,4vw,30px);font-weight:900;line-height:1.35;margin:4px 0}
-.tm{font-size:.82em;font-weight:400;color:var(--sub)}.tm code{font-size:1em}</style></head><body><main>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;counter-reset:fig}
+main{max-width:760px;margin:auto;padding:64px 20px 96px}a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--mid)}
+h1{font-size:clamp(29px,5vw,40px);line-height:1.35;font-weight:700;margin:0 0 20px;text-wrap:balance}h2{font-size:25px;line-height:1.4;font-weight:700;margin:76px 0 14px}h3{font-size:18px;font-weight:700;margin:34px 0 6px}p{margin:0 0 16px}li{margin:4px 0}b{font-weight:700}
+mark{background:none;color:var(--a);font-weight:700}.tm,.sm{color:var(--sub)}.tm{font-size:.84em;font-weight:400}.tm code{font-size:1em}.sm{font-size:15px}.y{font-weight:700}.n{color:var(--sub)}
+.key{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:20px 0 8px;margin:32px 0 20px}.key .hd{font-size:14px;color:var(--sub);margin:0 0 4px}.key .lead{font-size:22px;line-height:1.6;font-weight:700;margin:0 0 20px}.key mark{color:inherit}
+.nums{display:flex;flex-wrap:wrap;gap:16px 72px;margin:0 0 20px}.nums b{display:block;font-size:15px;line-height:1.5}.nums strong{display:block;font-size:40px;line-height:1.3;font-weight:700}.nums span{font-size:15px;color:var(--sub)}.nums .pa strong,.nums .pa b{color:var(--sub)}.nums .pb strong,.nums .pb b{color:var(--a)}
+figure{counter-increment:fig;display:flex;flex-direction:column;margin:28px 0 36px;padding:22px 24px;border-radius:6px;background:var(--pan)}figcaption{order:-1;margin:0 0 14px}figcaption:last-child:first-child{margin:0}figcaption>b:first-child,label b{display:block;font-size:17px;line-height:1.6}figcaption>b:first-child::before{content:"图 " counter(fig);margin-right:12px;color:var(--sub);font-weight:400}
+.scroll{overflow-x:auto}svg{display:block;width:100%;min-width:520px;height:auto}svg text{font-family:inherit;font-size:16px;fill:var(--sub)}svg .name{fill:var(--ink)}.box-a{fill:light-dark(#e4e7eb,#31363e)}.box-b{fill:light-dark(#cfdff2,#2b4467)}.link{stroke:var(--mid);stroke-width:2;fill:none}svg rect[fill=none]{stroke:var(--mid);stroke-width:1.5}svg .sum{font-weight:700;fill:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 26px}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;font-weight:400;color:var(--sub);border-bottom-color:var(--mid)}.hotrow td{font-weight:700;color:var(--ink)}
+blockquote{margin:18px 0;padding:0 0 0 20px;border-left:1px solid var(--mid)}blockquote p{margin:0 0 4px}.say{font-weight:700;margin:24px 0}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--a)}button{font-family:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--mid);background:var(--bg);color:var(--ink);cursor:pointer}button.go,button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}button:disabled{opacity:.35;cursor:default}:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.big{font-size:19px;font-weight:700;line-height:1.6;margin:12px 0 0}
+.bt{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}.two{display:flex;flex-wrap:wrap;gap:12px 48px;margin:6px 0 18px}.two b{display:block;font-size:14px;font-weight:400;color:var(--sub)}.two span{font-size:25px;font-weight:700;line-height:1.4}.two .tA span{color:var(--sub)}.two .tB span,.two .tB b{color:var(--a)}.two em{font-style:normal;font-size:14px;font-weight:400;color:var(--sub);margin-left:8px}
+.bl{display:grid;grid-template-columns:36px minmax(0,1fr) 72px;gap:12px;align-items:center;margin:3px 0;font-size:15px}.bl i{display:block;height:14px;background:var(--mid);min-width:2px}.bl b{text-align:right;font-weight:400}details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;min-height:32px}
+pre{overflow-x:auto;background:var(--pan);border-radius:6px;padding:12px 14px;margin:10px 0;font:14px/1.7 ui-monospace,Consolas,monospace}code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}.off{color:light-dark(#8b929d,#7b838f)}
+.cp{background:var(--bg);border:1px solid var(--line);border-radius:6px;margin:14px 0;overflow:hidden}.cp .hd{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;font-size:14px;color:var(--sub);padding:8px 16px;border-bottom:1px solid var(--line)}
+.bk{padding:8px 16px;transition:opacity .25s}.bk.dim{opacity:.38}.bk.hot{background:var(--tint);padding:14px 16px 16px}.bk .hm{font-size:15px;line-height:1.7}.bk.hot .hm{font-weight:700;font-size:16px}.bk .ln{display:grid;grid-template-columns:40px minmax(0,1fr);font:14px/1.75 ui-monospace,Consolas,monospace}.bk .ln>span:first-child{color:var(--sub);user-select:none}.bk .ln>span:last-child{white-space:pre-wrap;overflow-wrap:anywhere}.bk .ln b{font-weight:400}.gap{padding:0 16px;color:var(--sub);font-size:14px}
+.tB{color:var(--a)}.k{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1px solid currentColor;color:var(--sub);font:11px/1 sans-serif;margin:0 3px;vertical-align:1px}
+.eq{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 14px;margin:12px 0 0}.eq .t{max-width:180px}.eq .v{display:block;font-size:22px;font-weight:700;line-height:1.5;white-space:nowrap}.eq small{display:block;font-size:13px;line-height:1.5;color:var(--sub)}.eq .u{display:inline-flex;gap:14px;align-items:flex-start}.ar{white-space:nowrap}.eq .o{font-size:20px;line-height:33px;color:var(--sub)}.eq .rB .v{color:var(--a)}.vd{font-weight:700;margin:8px 0 0}
+.sc{position:relative;padding-top:26px;margin:22px 0 6px}.sc .gt{position:absolute;left:57%;top:24px;bottom:0;border-left:1px solid var(--ink);z-index:1}.sc .gl{position:absolute;left:57%;top:0;font-size:14px;transform:translateX(-4px);white-space:nowrap}.rw{margin:0 0 12px}.rw p{margin:0;display:flex;justify-content:space-between;align-items:baseline;font-size:14px}.rw p b{font-weight:400}.rw p b:first-child{background:var(--pan);position:relative;z-index:2;padding-right:8px}.rw p b:last-child{font-size:18px;font-weight:700}.rw .tA+b{color:var(--sub)}.rw .tB+b{color:var(--a)}.tk{position:relative;height:14px;background:light-dark(#e9ebee,#2a2e35)}.tk i{position:absolute;top:0;height:100%;transition:left .35s,width .35s}#b1{background:var(--mid)!important}#b2{background:var(--a)!important}
+.pg{display:flex;gap:4px;margin:10px 0 14px}.pg i{flex:1;height:3px;background:var(--line)}.pg i.on{background:var(--ink)}@media(prefers-reduced-motion:reduce){.tk i,.bk{transition:none}}@media(max-width:560px){main{padding-top:36px}figure{padding:18px 16px}}
+</style></head><body><main>
 <h1>{{外行会问的问题}}</h1>
 <p>{{两三句引入：讲什么，为什么值得看}}</p>
-<figure><figcaption><b>先看结论</b><p>{{好在哪里}}</p><p>{{还差什么，影响多大}}</p></figcaption></figure>
+<div class="key"><p class="hd">先看结论</p><p class="lead">{{一句话结论，最关键的几个字用 mark 标出}}</p>
+<div class="nums"><div class="pa"><b>{{第一个数是什么}}</b><strong>{{数}}</strong><span>{{意味着什么}}</span></div><div class="pb"><b>{{第二个数是什么}}</b><strong>{{数}}</strong><span>{{意味着什么}}</span></div></div>
+<p>{{好在哪里，还差什么}}</p></div>
 
 <h2>一、先打个比方</h2>
 <p>{{用比方讲一遍，每样东西后面括注}}<span class="tm">（{{对应原文的什么}}）</span></p>
@@ -45,5 +59,5 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--a)}button{font-f
 <script>{
 const x=document.getElementById('x'),$=i=>document.getElementById(i);
 // 改成真实规则；why 要说出是哪一条满足或没满足
-const draw=()=>{const v=+x.value,ok=v>=50;$('xv').textContent=v;$('out').textContent=ok?'通过':'没通过';$('why').textContent=ok?`${v} 已经达到 50。`:`${v} 还差 ${50-v} 才到 50。`};
+const draw=()=>{const v=+x.value,ok=v>=50;$('xv').textContent=v;$('out').textContent=ok?'通过':'没通过';$('out').dataset.v=ok?'ok':'no';$('why').textContent=ok?`${v} 已经达到 50。`:`${v} 还差 ${50-v} 才到 50。`};
 x.oninput=draw;draw()}</script></body></html>

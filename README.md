@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="docs/images/hero.png" alt="讲到你懂：论文、审稿意见、源码，讲成一页能动手玩的图解">
+<img src="docs/images/hero.png" alt="了然：让每一步推理，都看得见">
 
-# 讲到你懂
+# 了然
 
-**看不懂的论文和源码，拖一拖就明白**
+**让每一步推理，都看得见**
 
-把论文、审稿意见、源码，讲成一页能动手玩的中文图解
+把论文、审稿意见和源码，变成可以亲手推演的中文图解
 
 <a href="#claude"><img src="docs/images/chip-claude.png" width="23%" alt="Claude"></a>
 <a href="#claude-code"><img src="docs/images/chip-claude-code.png" width="23%" alt="Claude Code"></a>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>论文图解：看着省钱，选了却白选</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14171c);--ink:light-dark(#15181d,#eef0f3);--sub:light-dark(#4d5561,#aeb6c2);--pan:light-dark(#f1f2f4,#1e232b);--a:light-dark(#0b57c9,#2f78e6);--b:light-dark(#c74a00,#d35f14);--line:light-dark(#8b929c,#707985);--ok:light-dark(#0d7a43,#4fc98a);--no:light-dark(#c5161d,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:820px;margin:auto;padding:32px 20px 80px}h1{font-size:clamp(30px,5.4vw,46px);line-height:1.2;font-weight:900;margin:0 0 14px}h2{font-size:clamp(23px,3.6vw,30px);line-height:1.35;font-weight:900;margin:72px 0 12px}h3{font-size:19px;margin:32px 0 8px}p{margin:0 0 16px}
+figure{margin:22px 0 30px;background:var(--pan);border-radius:10px;padding:14px 14px 4px}figcaption{padding:10px 4px 12px}figcaption>b:first-child,label b{display:block;font-size:18px}
+.scroll{overflow-x:auto}svg{display:block;width:100%;min-width:520px;height:auto}svg text{font-family:inherit;font-size:17px;fill:var(--sub)}svg .name{fill:#fff;font-weight:700}.box-a{fill:var(--a)}.box-b{fill:var(--b)}.link{stroke:var(--line);stroke-width:4;fill:none}
+table{width:100%;border-collapse:collapse;margin:14px 0 24px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:15px;color:var(--sub)}.y{color:var(--ok);font-weight:700}.n{color:var(--no);font-weight:700}
+blockquote{margin:16px 0;padding:14px 16px;background:var(--pan);border-radius:8px}blockquote p{margin:0 0 6px}
+.say{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:14px 0;margin:24px 0;font-weight:700}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--a)}button{font-family:inherit;font-size:16px;font-weight:700;min-height:44px;padding:0 14px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.big{font-size:clamp(20px,4vw,30px);font-weight:900;line-height:1.35;margin:4px 0}
+.bt{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:10px 0}.two>div{background:var(--bg);border-radius:8px;padding:10px 14px}.two b{display:block}.bl{display:grid;grid-template-columns:44px minmax(0,1fr) 78px;gap:10px;align-items:center;margin:6px 0}.bl i{display:block;height:22px;border-radius:3px;background:var(--a);min-width:2px}.bl b{text-align:right}details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:700;min-height:32px}pre{overflow-x:auto;background:var(--bg);border-radius:8px;padding:12px 14px;margin:10px 0;font:14px/1.7 ui-monospace,Consolas,monospace}pre .on{background:light-dark(#ffe3a3,#5a4310);display:inline-block;min-width:100%}code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}.off{opacity:.45}.sm{font-size:15px;color:var(--sub)}.tm{font-size:.82em;font-weight:400;color:var(--sub)}.tm code{font-size:1em}</style></head><body><main>
+<h1>看着能省钱，选了却一分没省，<br>能不能提前看穿？</h1>
+<p>这篇论文研究航空公司怎么给机组排班。候选的排班<span class="tm">（roster）</span>多到数不完，只能一批一批地试<span class="tm">（列生成，column generation）</span>。其中有一类特别气人：账面上明明划算，选进去总花费却一点没降，白算一轮<span class="tm">（退化，degeneracy）</span>。</p>
+<p class="sm">讲解对象：Guo, Xiao, Liang. Nested Set-Covering/Packing Problem: Degeneracy Alleviation and Dual Stabilization. <i>Operations Research</i>, 2025, 73(6): 2886–2913. <a href="https://doi.org/10.1287/opre.2024.0720" style="color:inherit">doi.org/10.1287/opre.2024.0720</a></p>
+<p>这一页只讲一件事：<b>论文怎么在选之前就认出它们</b>。对应第 3.3 节的定理 1 和第 3.5 节。</p>
+<figure><figcaption><b>先看结论</b><p>论文给每个候选排班算<b>两个检验数</b>。<b>标准检验数</b>就是运筹课上的 reduced cost。<b>强化检验数</b>是论文新提出来的，它把中间每一层的成本也全部算进去。</p><p>标准检验数小于 0、强化检验数却不小于 0 的，就是白选的，直接扔掉。论文的 9 组测试里，只加这一招，时间平均少了约 33%。</p></figcaption></figure>
+
+<h2>一、先看一个四趟航班的小公司</h2>
+<p>要飞 4 趟航班<span class="tm">（flight leg）</span>。航班先拼成<b>班次</b><span class="tm">（duty）</span>，班次再分给<b>人</b>，一个人的全部安排就是一个排班<span class="tm">（roster）</span>。</p>
+<figure><div class="scroll"><svg viewBox="0 0 720 230" role="img" aria-label="现在的方案：甲飞班次A，乙飞班次B，合计4,000"><path class="link" d="M100 60L185 96"/><path class="link" d="M270 60L185 96"/><path class="link" d="M440 60L525 96"/><path class="link" d="M610 60L525 96"/><path class="link" d="M185 140L185 176"/><path class="link" d="M525 140L525 176"/><rect x="30" y="16" width="140" height="44" rx="8" fill="none" stroke="var(--line)" stroke-width="3"/><text x="100.0" y="44" text-anchor="middle">航班1</text><rect x="200" y="16" width="140" height="44" rx="8" fill="none" stroke="var(--line)" stroke-width="3"/><text x="270.0" y="44" text-anchor="middle">航班2</text><rect x="370" y="16" width="140" height="44" rx="8" fill="none" stroke="var(--line)" stroke-width="3"/><text x="440.0" y="44" text-anchor="middle">航班3</text><rect x="540" y="16" width="140" height="44" rx="8" fill="none" stroke="var(--line)" stroke-width="3"/><text x="610.0" y="44" text-anchor="middle">航班4</text><rect class="box-a" x="85" y="96" width="200" height="44" rx="8"/><text class="name" x="185.0" y="124.0" text-anchor="middle">班次A：1,200</text><rect class="box-a" x="425" y="96" width="200" height="44" rx="8"/><text class="name" x="525.0" y="124.0" text-anchor="middle">班次B：1,200</text><rect class="box-a" x="85" y="176" width="200" height="44" rx="8"/><text class="name" x="185.0" y="204.0" text-anchor="middle">甲飞：800</text><rect class="box-a" x="425" y="176" width="200" height="44" rx="8"/><text class="name" x="525.0" y="204.0" text-anchor="middle">乙飞：800</text><text x="355" y="203" text-anchor="middle">合计 4,000</text></svg></div><figcaption><b>现在的方案</b>第 1 天甲飞班次A，第 2 天乙飞班次B，每人人工 800<span class="tm">（假设值，论文表 4 只给了范围 0 到 2,000）</span>。合计 4,000。</figcaption></figure>
+<figure><div class="scroll"><svg viewBox="0 0 720 230" role="img" aria-label="候选方案：丙飞班次C和班次D，合计5,200"><path class="link" d="M100 60L185 96"/><path class="link" d="M270 60L185 96"/><path class="link" d="M440 60L525 96"/><path class="link" d="M610 60L525 96"/><path class="link" d="M185 140L355 176"/><path class="link" d="M525 140L355 176"/><rect x="30" y="16" width="140" height="44" rx="8" fill="none" stroke="var(--line)" stroke-width="3"/><text x="100.0" y="44" text-anchor="middle">航班1</text><rect x="200" y="16" width="140" height="44" rx="8" fill="none" stroke="var(--line)" stroke-width="3"/><text x="270.0" y="44" text-anchor="middle">航班2</text><rect x="370" y="16" width="140" height="44" rx="8" fill="none" stroke="var(--line)" stroke-width="3"/><text x="440.0" y="44" text-anchor="middle">航班3</text><rect x="540" y="16" width="140" height="44" rx="8" fill="none" stroke="var(--line)" stroke-width="3"/><text x="610.0" y="44" text-anchor="middle">航班4</text><rect class="box-b" x="85" y="96" width="200" height="44" rx="8"/><text class="name" x="185.0" y="124.0" text-anchor="middle">班次C：2,200</text><rect class="box-b" x="425" y="96" width="200" height="44" rx="8"/><text class="name" x="525.0" y="124.0" text-anchor="middle">班次D：2,200</text><rect class="box-b" x="255" y="176" width="200" height="44" rx="8"/><text class="name" x="355.0" y="204.0" text-anchor="middle">丙全飞：800</text><text x="590" y="203" text-anchor="middle">合计 5,200</text></svg></div><figcaption><b>候选：丙两天都飞</b>少用一个人。可是丙的基地在外地，每天要搭机过来<span class="tm">（deadhead，坐别人飞的航班去上班）</span>，飞完再搭机回去，所以班次C、班次D 更贵。合计 5,200，比现在<b>还贵 1,200</b>。</figcaption></figure>
+<p>班次的成本按论文公式 55 和表 4 算：计薪时长 × 时薪 200，再加每次搭机 200<span class="tm">（都来自表 4）</span>。</p>
+<ul><li>班次A、班次B：6 小时<span class="tm">（飞行 6 小时，假设值）</span> × 200 = 1,200</li><li>班次C、班次D：9 小时<span class="tm">（值勤 12 小时 × 0.75，12 是假设值）</span> × 200 + 2 次搭机 × 200 = 2,200</li></ul>
+<p class="sm">论文里班次和人之间还有一层“任务环”（pairing）。道理相同，这里省掉，图才看得清。</p>
+
+<h2>二、同一个候选，两个检验数正负相反</h2>
+<p>先求解现在的模型，得到三种对偶值：</p>
+<table><thead><tr><th>约束</th><th>对偶值</th><th>为什么</th></tr></thead><tbody>
+<tr><td>航班要有人飞<span class="tm">（覆盖约束）</span></td><td>航班1、2 合计 2,000，航班3、4 合计 2,000</td><td>等于再请一位当地同事飞一次：1,200 + 800<span class="tm">（假设每天都有一位同级同事闲着）</span></td></tr>
+<tr><td>选了班次，就要有人接<span class="tm">（连接约束，linking constraint）</span></td><td>班次C 800，班次D 800</td><td>0 到 800 都是最优对偶解，这里取最大的</td></tr>
+<tr><td>每人最多一个排班<span class="tm">（人员指派约束）</span></td><td>丙 0</td><td>丙还没排班，约束是松的</td></tr></tbody></table>
+<figure><div class="scroll"><svg viewBox="0 0 720 280" role="img" aria-label="标准检验数只看到班次一层，合计负800；强化检验数看到航班，合计正1200"><text x="175" y="24" text-anchor="middle" style="font-weight:700;fill:var(--ink)">标准检验数：看一层就停</text><rect class="box-a" x="20" y="42" width="310" height="44" rx="8"/><text class="name" x="175.0" y="70.0" text-anchor="middle">丙的成本：+800</text><rect class="box-a" x="20" y="106" width="310" height="44" rx="8"/><text class="name" x="175.0" y="134.0" text-anchor="middle">班次C、D 的对偶值：−1,600</text><path class="link" d="M175 86L175 106"/><rect x="20" y="170" width="310" height="44" rx="8" fill="none" stroke="var(--line)" stroke-width="3"/><text x="175.0" y="198" text-anchor="middle">航班：没有看</text><path class="link" d="M175 150L175 170"/><text x="175" y="262" text-anchor="middle" style="font-weight:700;fill:var(--ink);font-size:20px">合计 −800</text><text x="545" y="24" text-anchor="middle" style="font-weight:700;fill:var(--ink)">强化检验数：一直看到底</text><rect class="box-b" x="390" y="42" width="310" height="44" rx="8"/><text class="name" x="545.0" y="70.0" text-anchor="middle">丙的成本：+800</text><rect class="box-b" x="390" y="106" width="310" height="44" rx="8"/><text class="name" x="545.0" y="134.0" text-anchor="middle">班次C、D 的成本：+4,400</text><path class="link" d="M545 86L545 106"/><rect class="box-b" x="390" y="170" width="310" height="44" rx="8"/><text class="name" x="545.0" y="198.0" text-anchor="middle">四趟航班的对偶值：−4,000</text><path class="link" d="M545 150L545 170"/><text x="545" y="262" text-anchor="middle" style="font-weight:700;fill:var(--ink);font-size:20px">合计 +1,200</text></svg></div><figcaption><b>两个检验数，看的深度不同</b>标准检验数用<b>班次的对偶值</b>代替了下面的一切，得到 −800，看起来能改进。强化检验数把班次C、班次D 的<b>成本</b>和航班的对偶值都算进去，得到 +1,200，不能改进。</figcaption></figure>
+<p>谁说对了？总花费从 4,000 变成 5,200，正好多 1,200。<b>强化检验数说对了。</b></p>
+
+<h2>三、强化检验数是什么</h2>
+<p>这是论文自己提出来的概念，英文是 strengthened reduced cost，写作 θ，定义在公式 22。分四点说清楚。</p>
+<h3>1. 怎么算</h3>
+<table><thead><tr><th></th><th>加上谁的成本</th><th>减去谁的对偶值</th></tr></thead><tbody>
+<tr><td><b>标准检验数</b>（公式 21）</td><td>只有这一列自己</td><td>上一层的连接约束</td></tr>
+<tr><td><b>强化检验数</b>（公式 22）</td><td>这一列自己，<b>加上它包含的所有中间层</b></td><td>最底层的任务</td></tr></tbody></table>
+<h3>2. 从哪来</h3>
+<p>同一个问题，论文写了两个模型：</p>
+<ul><li><b>保留中间变量的模型</b><span class="tm">（嵌套覆盖模型，NCM）</span>：留下班次这样的中间变量，用连接约束串起来。</li><li><b>消掉中间变量的模型</b><span class="tm">（替代模型，SCM）</span>：把中间变量全部消掉，成本并到最后一层。</li></ul>
+<p>定理 1 第 1 条说：<b>强化检验数，就是同一列放到 SCM 里的普通检验数。</b>所以它不是凭空造的，只是换了一个模型来算。</p>
+<h3>3. 为什么叫“强化”</h3>
+<p>定理 1 第 3 条说，它永远<b>不小于</b>标准检验数。要让它小于 0 更难，所以用它把关更严。</p>
+<h3>4. 两者差在哪</h3>
+<p>差的正好是<b>中间变量自己的检验数</b>。论文第 2892 页给了三条公式，对着看就能推出来：</p>
+<ul><li><b>标准检验数</b><span class="tm">（公式 21）</span>：这一列的成本 − 班次的对偶值</li><li><b>强化检验数</b><span class="tm">（公式 22）</span>：这一列的成本 + 班次的成本 − 航班的对偶值</li><li><b>中间变量的检验数</b><span class="tm">（推论 1）</span>：班次的成本 − 航班的对偶值 + 班次的对偶值</li></ul>
+<p class="sm">为了好读，“丙的对偶值”没有写，两个检验数里都有它，相减就抵消了。</p>
+<p>第二条减第一条，剩下的正好是第三条。用例子验算：</p>
+<ul><li>班次C 的检验数：2,200 + 800 − 2,000 = 1,000。班次D 也是 1,000。</li><li>−800 + 1,000 + 1,000 = <b>+1,200</b>，就是强化检验数。</li></ul>
+<p>所以丙白选的原因很清楚：要用他，就得先用班次C 和班次D，而它们自己就不划算。标准检验数没有提到这一点。</p>
+<p class="sm">三条公式都来自论文。“相减等于第三条”由它们推出，论文正文没有单独写成结论；定理的完整证明在在线附录 EC.1，这里没有核对。它和定理 1 第 3 条一致：模型求到最优时，中间变量的检验数都不小于 0，加上去只会更大。</p>
+
+<h2>四、动手试试：班次多便宜，才真的能改进</h2>
+<figure><figcaption><label for="x"><b>班次C 和班次D，每个的成本 <span id="xv"></span></b></label><input id="x" type="range" min="1200" max="2600" step="200" value="2200">
+<div class="two"><div><b>标准检验数</b><span id="a"></span></div><div><b>强化检验数</b><span id="b"></span></div><div><b>真实的总花费</b><span id="c"></span></div></div>
+<p><b>判断标准：</b>强化检验数小于 0，才值得选。</p><p class="big" id="out" aria-live="polite"></p></figcaption></figure>
+<p>班次的成本从 1,200 涨到 2,600，标准检验数<b>一动不动</b>，总是 −800。在这个例子里，强化检验数每次都和真实花费的变化一样。</p>
+
+<h2>五、论文的原话</h2>
+<blockquote><p>定理 1 第 4 条：“degenerate and cannot improve the objective value”</p><p>意思：标准检验数小于 0、强化检验数不小于 0 的变量，是<b>退化</b>的，不能让总花费下降。</p></blockquote>
+<p><b>退化</b>就是“选进去了，数量还是 0”。用线性规划求解上面的小例子：把丙这一列加进模型再求解，它的数量是 0，总花费还是 4,000。</p>
+<p>于是所有候选分成三类：</p>
+<table><thead><tr><th>标准检验数</th><th>强化检验数</th><th>论文叫它</th><th>怎么办</th></tr></thead><tbody>
+<tr><td>小于 0</td><td class="y">小于 0</td><td>beneficial，有益</td><td class="y">留下</td></tr><tr><td>小于 0</td><td class="n">不小于 0</td><td>degenerate，退化</td><td class="n">扔掉。<b>这就是白选的那种</b></td></tr><tr><td>不小于 0</td><td>不小于 0</td><td>nonbeneficial，无益</td><td>扔掉</td></tr></tbody></table>
+<p>为什么没有第四类，也就是标准不小于 0、强化小于 0？因为强化检验数永远不小于标准检验数，这种情况不会出现。</p>
+
+<h2>六、先剪，再挑</h2>
+<p>论文把两个检验数配合着用，各管一步：</p>
+<ol><li><b>剪</b><span class="tm">（pruning）</span>：强化检验数不小于 0 的，全部扔掉。</li><li><b>排</b><span class="tm">（按检验数排序）</span>：剩下的按标准检验数，从最小的排起。</li><li><b>挑</b><span class="tm">（pricing，选列入模）</span>：取最前面的几个。</li></ol>
+<figure><div class="scroll"><table style="min-width:520px"><thead><tr><th>候选</th><th>标准检验数</th><th>强化检验数</th><th>结果</th></tr></thead><tbody><tr class="off"><td>一号（丙）</td><td>−800</td><td>1,200</td><td>剪掉</td></tr><tr><td>二号</td><td>−600</td><td>−100</td><td class="y">第 1 个选</td></tr><tr><td>三号</td><td>−400</td><td>−300</td><td class="y">第 2 个选</td></tr><tr class="off"><td>四号</td><td>200</td><td>600</td><td>剪掉</td></tr></tbody></table></div><figcaption><b>四个候选走一遍</b>一号就是丙，二到四号的数字是示例。只看标准检验数，会第一个挑中丙，白忙一轮。先剪一遍，就轮到二号。</figcaption></figure>
+<p>你可能会问：既然强化检验数更严，为什么第 2 步不也用它排？论文的理由是，嵌套模型的对偶值<b>更稳</b><span class="tm">（dual stabilization，对偶稳定化）</span>，不会一轮高一轮低，按它挑，方向更好（第 3.5 节，表 1）。所以强化检验数把关，标准检验数指路。</p>
+
+<h2>七、效果有多大</h2>
+<figure><div id="bars"></div><figcaption><b>加了“先剪再挑”，求解时间少了多少</b>数据来自论文表 5。编号越往后，天数或飞机越多。9 组平均少 32.55%，用表里的秒数重算，一致。</figcaption></figure>
+<h3>读这张图要留意三点</h3>
+<ul><li><b>C9 的数字偏保守。</b>对照方法跑到 72,000 秒，也就是 20 小时上限，没有算完就停了，它的总花费也还略高一点。真实差距可能更大。</li><li><b>并不是规模越大省得越多。</b>论文说规模越大改进越大，大体如此，但 C8 只有 15.20%，比 C3 还低。</li><li><b>别和摘要里的 71.43% 混了。</b>那是整套方法对比传统方法的结果，这里只是“先剪再挑”这一招的功劳。</li></ul>
+
+<h2>八、它不能说明什么</h2>
+<ul><li>定理有前提：问题要满足“<b>不重复</b>”<span class="tm">（nonduplicative）</span>，也就是重复覆盖总能换成更便宜的不重复方案（定义 1）。排班通常满足，别的问题要先检查。</li><li>它只保证扔掉的没用，<b>不保证留下的一定马上有用</b>。</li><li>实验只有航空排班这一类，数据来自一家地区航空公司。</li></ul>
+
+<h2>九、用一句话说说看</h2>
+<p>先自己答，再点开对照。</p>
+<details><summary>一个排班，标准检验数 −300，强化检验数 50，选不选？</summary><p>不选。它是退化的那种，选进去总花费也不会降。</p></details>
+<details><summary>标准检验数到底漏看了什么？</summary><p>漏看了中间变量自己的检验数。它直接相信了连接约束的对偶值。</p></details>
+<details><summary>如果一个候选都剪不掉，这招还有用吗？</summary><p>没有剪掉的，就省不了时间，还多算了一个检验数。C1 最小，只省了 1.67%。推测是它本来就没多少可剪的。</p></details>
+</main>
+<script>{
+const $=i=>document.getElementById(i),x=$('x'),n=v=>(v<0?'−':v>0?'+':'')+Math.abs(v).toLocaleString('en-US');
+const dr=()=>{const c=+x.value,t=2*c-3200;$('xv').textContent=c.toLocaleString('en-US');$('a').textContent='−800（没有变）';$('b').textContent=n(t);$('c').textContent=`4,000 变成 ${(800+2*c).toLocaleString('en-US')}，${t?(t<0?'省 ':'多 ')+Math.abs(t).toLocaleString('en-US'):'没有变'}`;$('out').textContent=t<0?'两个检验数都小于 0，值得选。':t===0?'强化检验数等于 0，选了也白选，剪掉。':'标准检验数说能改进，其实更贵，剪掉。'};x.oninput=dr;dr();
+$('bars').innerHTML=[1.67,16.57,19.76,41.69,47.5,62.52,35.37,15.2,52.69].map((v,i)=>`<div class="bl"><span>C${i+1}</span><div><i style="width:${v/65*100}%"></i></div><b>${v.toFixed(2)}%</b></div>`).join('')}</script></body></html>
